@@ -118,8 +118,8 @@ body{margin:0;padding:20px;font-family:Arial,sans-serif;background:var(--bg);col
 
 <!-- INTERAKTIVNÍ HRA -->
 <section class="game-panel" id="zastav-dezinformaci">
-  <h2>🕵️ Zastav dezinformaci!</h2>
-  <p class="game-intro">Na internetu narazíš na zprávy, fotografie i videa, která mohou působit důvěryhodně. Vyzkoušej si šest situací a rozhodni, jak postupovat, než informaci uvěříš nebo ji pošleš dál.</p>
+  <h2>🕵️ Odhal, jak dezinformace manipuluje!</h2>
+  <p class="game-intro">Dezinformace nemusí být celá vymyšlená. Často pracuje s polopravdou, vytrženým citátem, zavádějícím titulkem nebo čísly bez kontextu. V šesti příkladech odhal, jak se někdo snaží ovlivnit, čemu uvěříš.</p>
   <div id="game-play">
     <div class="game-topline"><span id="game-progress">Situace 1 ze 6</span><span id="game-score">Správná rozhodnutí: 0</span></div>
     <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
@@ -190,79 +190,80 @@ function closeViewer(){
 }
 
 
-/* INTERAKTIVNÍ HRA: ZASTAV DEZINFORMACI */
-const scenarios = [
+/* INTEconst scenarios = [
   {
-    tag:"Příspěvek na sociální síti",
-    title:"Šokující zpráva bez zdroje",
-    text:"Narazíš na příspěvek: „Od příštího týdne se ve všech školách ruší prázdniny! Sdílejte, než to smažou!“ Není uveden autor ani odkaz na žádné oficiální informace.",
+    tag:"Zavádějící titulek",
+    title:"Návrh, nebo hotová věc?",
+    text:"Titulek článku hlásá: „Vláda rozhodla: Od září se mění pravidla pro všechny školy!“ V samotném článku se ale píše jen o návrhu, o kterém se teprve bude jednat.",
     choices:[
-      "Pošlu příspěvek dál, aby se o tom všichni dozvěděli.",
-      "Podívám se na oficiální stránky školy nebo ministerstva a ověřím, zda o tom informují.",
-      "Uvěřím mu, protože má hodně komentářů."
-    ],
-    correct:1,
-    explanation:"Správně! Důležitou zprávu ověř u důvěryhodného a ideálně původního zdroje. Počet komentářů ani sdílení nedokazuje, že je informace pravdivá."
-  },
-  {
-    tag:"Fotografie",
-    title:"Fotografie jako důkaz",
-    text:"Někdo zveřejní dramatickou fotografii a tvrdí, že zachycuje událost, která se stala právě dnes ve tvém městě. U obrázku ale chybí místo, datum i odkaz na původní zprávu.",
-    choices:[
-      "Zkontroluji, zda stejnou událost popisují důvěryhodná média, a pokusím se dohledat původ fotografie.",
-      "Budu fotografii považovat za důkaz. Fotografie přece nelže.",
-      "Nasdílím ji s otazníkem, ať si každý udělá názor."
+      "Článek vydává dosud neschválený návrh za konečné rozhodnutí.",
+      "Článek používá skutečnou informaci, jen ji zkracuje.",
+      "Článek zatajuje, kdo pořídil doprovodnou fotografii."
     ],
     correct:0,
-    explanation:"Přesně tak. Fotografie může být upravená, vytvořená AI nebo použitá v jiném kontextu. Zkus dohledat její původ, datum a další nezávislé informace."
+    explanation:"Titulek mění význam informace. Návrh nebo možnost vydává za schválenou skutečnost, a tím v čtenáři vyvolává dojem, že už je rozhodnuto."
   },
   {
-    tag:"Video a umělá inteligence",
-    title:"Známá tvář ve videu",
-    text:"Ve videu známá osobnost oznamuje něco velmi překvapivého. Pohyby úst působí trochu nepřirozeně a video sdílí pouze neznámý účet.",
+    tag:"Vytržení z kontextu",
+    title:"Citát, který říká něco jiného",
+    text:"Příspěvek sdílí větu odbornice: „Tato metoda může být účinná.“ Vynechá ale pokračování jejího vyjádření: „…zatím však nemáme dostatek důkazů a nelze ji doporučit každému.“",
     choices:[
-      "Video musí být pravé, protože je na něm známá tvář.",
-      "Rozhodnu se podle toho, jestli video působí dostatečně realisticky.",
-      "Ověřím, zda se k videu osobnost vyjádřila na svém oficiálním profilu nebo zda o něm informují důvěryhodné zdroje."
-    ],
-    correct:2,
-    explanation:"Správně! Video může být vytvořené nebo upravené pomocí AI. Samotný obraz a hlas nejsou jistotou. Hledej potvrzení u samotné osoby a v nezávislých zdrojích."
-  },
-  {
-    tag:"Neznámý web",
-    title:"Článek bez autora",
-    text:"Otevřeš článek s titulkem „Odborníci odhalili šokující pravdu!“. Není u něj uveden autor, datum vydání ani odkazy na výzkum či vyjádření odborníků.",
-    choices:[
-      "Budu mu věřit, protože se odkazuje na odborníky.",
-      "Zjistím, kdo web provozuje, kdo článek napsal a zda tvrzení potvrzují další důvěryhodné zdroje.",
-      "Přečtu jen titulek. Ten mi řekne všechno důležité."
+      "Příspěvek zaměňuje názor odbornice za statistický údaj.",
+      "Příspěvek vytrhává část výroku z kontextu a mění jeho vyznění.",
+      "Příspěvek upozorňuje na rozdílné názory odborníků."
     ],
     correct:1,
-    explanation:"Výborně. U důvěryhodné informace by mělo být možné dohledat autora, datum a zdroje. Vágní odkaz na „odborníky“ bez konkrétních důkazů nestačí."
+    explanation:"Vytržením několika slov z celého výroku může autor změnit jeho smysl. Proto je důležité dohledat celý rozhovor nebo původní vyjádření."
   },
   {
-    tag:"Výzva ke sdílení",
-    title:"Musíš to sdílet hned!",
-    text:"Příspěvek tvrdí, že se právě děje něco nebezpečného. Píše: „Okamžitě sdílej! Za chvíli bude pozdě!“ Neuvádí ale žádný ověřitelný zdroj.",
+    tag:"Manipulace čísly",
+    title:"Procenta bez vysvětlení",
+    text:"Graf na sociální síti tvrdí: „Počet případů se zvýšil o 100 %!“ Už ale neuvádí, že jde o nárůst z jednoho případu na dva, ani za jaké období se čísla porovnávají.",
     choices:[
-      "Zastavím se, ověřím informaci z důvěryhodných zdrojů a bez ověření ji nebudu šířit.",
-      "Pošlu ji všem známým. Opatrnosti není nikdy dost.",
-      "Přidám varovné emoji a zveřejním ji."
-    ],
-    correct:0,
-    explanation:"Přesně tak. Naléhání, strach a tlak na okamžité sdílení jsou časté manipulační techniky. Než něco pošleš dál, ověř si to."
-  },
-  {
-    tag:"Obrázek vytvořený AI",
-    title:"Dokonalý, ale skutečný?",
-    text:"Vidíš působivou fotografii zvířete na neobvyklém místě. Příspěvek tvrdí, že jde o skutečný objev, ale neuvádí, kde a kdy byla fotografie pořízena.",
-    choices:[
-      "Obrázek vypadá realisticky, takže musí být pravý.",
-      "Rozhodnu podle počtu lajků a sdílení.",
-      "Nebudu obrázku automaticky věřit. Zkusím dohledat původní příspěvek a potvrzení od důvěryhodných zdrojů."
+      "Jde o důkaz, že se situace výrazně zhoršila.",
+      "Autor používá příliš mnoho odborných výrazů.",
+      "Autor uvádí procenta bez důležitého kontextu a skutečných počtů."
     ],
     correct:2,
-    explanation:"Správně! AI dokáže vytvářet velmi přesvědčivé obrázky. Realistický vzhled ani popularita příspěvku nejsou důkazem. Důležité je ověřit původ a kontext."
+    explanation:"Procentní nárůst může vypadat dramaticky, i když jde o malé počty. Bez výchozích hodnot, období a souvislostí nelze graf správně posoudit."
+  },
+  {
+    tag:"Fotografie v nesprávném kontextu",
+    title:"Starý snímek jako nová událost",
+    text:"Příspěvek tvrdí, že fotografie zachycuje dnešní demonstraci v Praze. Dohledáš ale, že stejný snímek zveřejnil zpravodajský web už před několika lety u události v jiné zemi.",
+    choices:[
+      "Fotografie je použita v nesprávném čase a místě, aby podpořila nepravdivé tvrzení.",
+      "Fotografie je automaticky falešná, protože je stará.",
+      "Jde pouze o běžnou chybu v popisku, která nemění význam příspěvku."
+    ],
+    correct:0,
+    explanation:"I skutečná fotografie může klamat, když je vydávána za záběr z jiné události. Rozhodující je její původ, datum a původní kontext."
+  },
+  {
+    tag:"Falešná autorita",
+    title:"Odborník, kterého nelze dohledat",
+    text:"Anonymní účet sdílí závažné zdravotní tvrzení a podepisuje ho jako „přední světový odborník“. Neuvádí jméno, pracoviště, výzkum ani žádný ověřitelný zdroj.",
+    choices:[
+      "Tvrzení je důvěryhodné, protože autor používá odborný titul.",
+      "Autor se snaží dodat tvrzení důvěryhodnost odkazem na neověřitelnou autoritu.",
+      "Jde o běžný odborný spor, ve kterém mají všechny názory stejnou váhu."
+    ],
+    correct:1,
+    explanation:"Samotné označení „odborník“ nic nedokazuje. Důležité je, zda lze člověka, jeho odbornost a uvedené důkazy skutečně ověřit."
+  },
+  {
+    tag:"Vyvolávání strachu",
+    title:"Tajná pravda, kterou prý všichni skrývají",
+    text:"Příspěvek tvrdí: „Všichni vám lžou! Brzy se ukáže, co před vámi tají. Sdílejte, než příspěvek smažou!“ Nepřináší žádné konkrétní důkazy ani zdroje.",
+    choices:[
+      "Autor předkládá ověřitelné důkazy, jen je zatím nechce zveřejnit.",
+      "Autor používá naléhavý tón a vyvolává strach, aby lidé sdíleli tvrzení bez ověření.",
+      "Autor uvádí více nezávislých pohledů na jednu událost."
+    ],
+    correct:1,
+    explanation:"Strach, pocit ohrožení a tvrzení o tajném spiknutí mohou odvádět pozornost od chybějících důkazů. Silná emoce není důkaz pravdivosti."
+  }
+];ité je ověřit původ a kontext."
   }
 ];
 let scenarioIndex = 0;
