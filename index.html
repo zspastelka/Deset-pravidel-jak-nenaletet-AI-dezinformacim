@@ -56,6 +56,9 @@ body{margin:0;padding:20px;font-family:Arial,sans-serif;background:var(--bg);col
 #viewer{display:none;position:fixed;inset:0;background:#07111eef;z-index:10;justify-content:center;align-items:center;padding:25px}
 #viewer img{max-width:95vw;max-height:90vh;object-fit:contain}
 #close{position:absolute;top:15px;right:18px;color:#fff;font-size:30px;cursor:pointer}
+/* Úvodní blok – stejný vzhled jako na stránce Co je to AI */
+.intro{background:#eaf2fb;border:1px solid #d6e5f6;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 3px 12px #20334a0a}
+.intro p{margin:5px 0}
 @media(max-width:650px){
  body{padding:12px}
  .header{gap:8px;margin:0 auto 10px;flex-wrap:nowrap}
@@ -63,6 +66,7 @@ body{margin:0;padding:20px;font-family:Arial,sans-serif;background:var(--bg);col
  .header-center h1{font-size:clamp(20px,5vw,27px)}
  .header-center h2{font-size:15px}
  .support-text{font-size:9px}
+ .intro{padding:15px}
  .learning-outcome,.game-panel{padding:15px}
  .scenario-card{padding:16px}
  .game-panel h2{font-size:22px}
