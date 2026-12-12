@@ -153,6 +153,36 @@ body {
 .learning-item p,.learn-item p{margin:0}
 @media(max-width:650px){.learning-outcome{padding:15px}}
 
+/* INTERAKTIVNÍ HRA */
+.game-panel{background:linear-gradient(135deg,#edf5ff,#f7f9ff);border:1px solid #c9ddf5;border-radius:18px;padding:24px;margin:22px 0;box-shadow:0 4px 14px #20334a0a}
+.game-panel h2{margin:0 0 8px;text-align:center;color:#244f7d;font-size:26px}
+.game-intro{text-align:center;max-width:760px;margin:0 auto 20px;line-height:1.55}
+.game-topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#315f91;font-weight:bold;font-size:14px;margin-bottom:10px}
+.progress-track{height:8px;background:#dce8f5;border-radius:20px;overflow:hidden;margin-bottom:20px}
+.progress-fill{height:100%;width:0;background:#4a90e2;transition:width .25s}
+.scenario-card{background:#fff;border:1px solid #d9e3ef;border-radius:14px;padding:22px;max-width:850px;margin:auto}
+.scenario-tag{display:inline-block;background:#e8f1fc;color:#315f91;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:bold;margin-bottom:10px}
+.scenario-card h3{margin:0 0 10px;font-size:21px;color:#263b52}
+.scenario-text{line-height:1.6;margin:0 0 18px}
+.choices{display:grid;gap:10px}
+.choice-btn{width:100%;text-align:left;background:#f7f9fc;border:1px solid #cbd8e6;border-radius:10px;padding:13px 15px;font:inherit;line-height:1.45;cursor:pointer;color:#263b52;transition:.15s}
+.choice-btn:hover:not(:disabled){background:#edf5ff;border-color:#4a90e2}
+.choice-btn:focus-visible,.game-next:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.choice-btn:disabled{cursor:default;opacity:1}
+.choice-btn.correct{background:#e8f6ed;border-color:#32965b}
+.choice-btn.incorrect{background:#fff0ed;border-color:#d66b58}
+.feedback{display:none;margin-top:16px;padding:14px 16px;border-radius:10px;line-height:1.55;background:#f1f5f9;border-left:4px solid #4a90e2}
+.feedback strong{display:block;margin-bottom:4px}
+.game-actions{display:flex;justify-content:flex-end;margin-top:16px}
+.game-next{display:none;border:0;border-radius:9px;background:#315f91;color:white;font:inherit;font-weight:bold;padding:11px 20px;cursor:pointer}
+.game-next:hover{background:#244a72}
+.game-result{display:none;text-align:center;background:#fff;border:1px solid #d9e3ef;border-radius:14px;padding:24px;max-width:700px;margin:auto}
+.game-result h3{font-size:24px;color:#244f7d;margin:0 0 10px}
+.game-result p{line-height:1.6}
+.game-restart{border:0;border-radius:9px;background:#315f91;color:white;font:inherit;font-weight:bold;padding:11px 20px;cursor:pointer}
+.game-restart:hover{background:#244a72}
+@media(max-width:600px){.game-panel{padding:16px}.scenario-card{padding:16px}.game-panel h2{font-size:22px}.scenario-card h3{font-size:19px}}
+
 </style>
 </head>
 
@@ -195,6 +225,32 @@ body {
       <h3>Co jsme si uvědomili</h3>
       <p>Obsah vytvořený umělou inteligencí může působit velmi přesvědčivě. Proto je důležité zachovat si odstup, ověřovat informace a nenechat se snadno oklamat.</p>
     </div>
+  </div>
+</section>
+
+
+
+<!-- INTERAKTIVNÍ HRA -->
+<section class="game-panel" id="zastav-dezinformaci">
+  <h2>🕵️ Zastav dezinformaci!</h2>
+  <p class="game-intro">Na internetu narazíš na zprávy, fotografie i videa, která mohou působit důvěryhodně. Vyzkoušej si šest situací a rozhodni, jak postupovat, než informaci uvěříš nebo ji pošleš dál.</p>
+  <div id="game-play">
+    <div class="game-topline"><span id="game-progress">Situace 1 ze 6</span><span id="game-score">Správná rozhodnutí: 0</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="scenario-card">
+      <span class="scenario-tag" id="scenario-tag">Příspěvek na sociální síti</span>
+      <h3 id="scenario-title"></h3>
+      <p class="scenario-text" id="scenario-text"></p>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="game-actions"><button class="game-next" id="game-next" type="button">Další situace →</button></div>
+    </div>
+  </div>
+  <div class="game-result" id="game-result" aria-live="polite">
+    <h3>Výzva dokončena!</h3>
+    <p id="result-score"></p>
+    <p id="result-message"></p>
+    <button class="game-restart" id="game-restart" type="button">Zkusit znovu</button>
   </div>
 </section>
 
@@ -246,6 +302,152 @@ function openViewer(src){
 function closeViewer(){
   document.getElementById("viewer").style.display = "none";
 }
+
+
+/* INTERAKTIVNÍ HRA: ZASTAV DEZINFORMACI */
+const scenarios = [
+  {
+    tag:"Příspěvek na sociální síti",
+    title:"Šokující zpráva bez zdroje",
+    text:"Narazíš na příspěvek: „Od příštího týdne se ve všech školách ruší prázdniny! Sdílejte, než to smažou!“ Není uveden autor ani odkaz na žádné oficiální informace.",
+    choices:[
+      "Pošlu příspěvek dál, aby se o tom všichni dozvěděli.",
+      "Podívám se na oficiální stránky školy nebo ministerstva a ověřím, zda o tom informují.",
+      "Uvěřím mu, protože má hodně komentářů."
+    ],
+    correct:1,
+    explanation:"Správně! Důležitou zprávu ověř u důvěryhodného a ideálně původního zdroje. Počet komentářů ani sdílení nedokazuje, že je informace pravdivá."
+  },
+  {
+    tag:"Fotografie",
+    title:"Fotografie jako důkaz",
+    text:"Někdo zveřejní dramatickou fotografii a tvrdí, že zachycuje událost, která se stala právě dnes ve tvém městě. U obrázku ale chybí místo, datum i odkaz na původní zprávu.",
+    choices:[
+      "Zkontroluji, zda stejnou událost popisují důvěryhodná média, a pokusím se dohledat původ fotografie.",
+      "Budu fotografii považovat za důkaz. Fotografie přece nelže.",
+      "Nasdílím ji s otazníkem, ať si každý udělá názor."
+    ],
+    correct:0,
+    explanation:"Přesně tak. Fotografie může být upravená, vytvořená AI nebo použitá v jiném kontextu. Zkus dohledat její původ, datum a další nezávislé informace."
+  },
+  {
+    tag:"Video a umělá inteligence",
+    title:"Známá tvář ve videu",
+    text:"Ve videu známá osobnost oznamuje něco velmi překvapivého. Pohyby úst působí trochu nepřirozeně a video sdílí pouze neznámý účet.",
+    choices:[
+      "Video musí být pravé, protože je na něm známá tvář.",
+      "Rozhodnu se podle toho, jestli video působí dostatečně realisticky.",
+      "Ověřím, zda se k videu osobnost vyjádřila na svém oficiálním profilu nebo zda o něm informují důvěryhodné zdroje."
+    ],
+    correct:2,
+    explanation:"Správně! Video může být vytvořené nebo upravené pomocí AI. Samotný obraz a hlas nejsou jistotou. Hledej potvrzení u samotné osoby a v nezávislých zdrojích."
+  },
+  {
+    tag:"Neznámý web",
+    title:"Článek bez autora",
+    text:"Otevřeš článek s titulkem „Odborníci odhalili šokující pravdu!“. Není u něj uveden autor, datum vydání ani odkazy na výzkum či vyjádření odborníků.",
+    choices:[
+      "Budu mu věřit, protože se odkazuje na odborníky.",
+      "Zjistím, kdo web provozuje, kdo článek napsal a zda tvrzení potvrzují další důvěryhodné zdroje.",
+      "Přečtu jen titulek. Ten mi řekne všechno důležité."
+    ],
+    correct:1,
+    explanation:"Výborně. U důvěryhodné informace by mělo být možné dohledat autora, datum a zdroje. Vágní odkaz na „odborníky“ bez konkrétních důkazů nestačí."
+  },
+  {
+    tag:"Výzva ke sdílení",
+    title:"Musíš to sdílet hned!",
+    text:"Příspěvek tvrdí, že se právě děje něco nebezpečného. Píše: „Okamžitě sdílej! Za chvíli bude pozdě!“ Neuvádí ale žádný ověřitelný zdroj.",
+    choices:[
+      "Zastavím se, ověřím informaci z důvěryhodných zdrojů a bez ověření ji nebudu šířit.",
+      "Pošlu ji všem známým. Opatrnosti není nikdy dost.",
+      "Přidám varovné emoji a zveřejním ji."
+    ],
+    correct:0,
+    explanation:"Přesně tak. Naléhání, strach a tlak na okamžité sdílení jsou časté manipulační techniky. Než něco pošleš dál, ověř si to."
+  },
+  {
+    tag:"Obrázek vytvořený AI",
+    title:"Dokonalý, ale skutečný?",
+    text:"Vidíš působivou fotografii zvířete na neobvyklém místě. Příspěvek tvrdí, že jde o skutečný objev, ale neuvádí, kde a kdy byla fotografie pořízena.",
+    choices:[
+      "Obrázek vypadá realisticky, takže musí být pravý.",
+      "Rozhodnu podle počtu lajků a sdílení.",
+      "Nebudu obrázku automaticky věřit. Zkusím dohledat původní příspěvek a potvrzení od důvěryhodných zdrojů."
+    ],
+    correct:2,
+    explanation:"Správně! AI dokáže vytvářet velmi přesvědčivé obrázky. Realistický vzhled ani popularita příspěvku nejsou důkazem. Důležité je ověřit původ a kontext."
+  }
+];
+let scenarioIndex = 0;
+let correctAnswers = 0;
+let answered = false;
+
+function renderScenario(){
+  const item = scenarios[scenarioIndex];
+  answered = false;
+  document.getElementById("game-progress").textContent = "Situace " + (scenarioIndex+1) + " ze " + scenarios.length;
+  document.getElementById("game-score").textContent = "Správná rozhodnutí: " + correctAnswers;
+  document.getElementById("progress-fill").style.width = (scenarioIndex/scenarios.length*100) + "%";
+  document.getElementById("scenario-tag").textContent = item.tag;
+  document.getElementById("scenario-title").textContent = item.title;
+  document.getElementById("scenario-text").textContent = item.text;
+  const choices = document.getElementById("choices");
+  choices.innerHTML = "";
+  item.choices.forEach((choice,index)=>{
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice-btn";
+    button.textContent = String.fromCharCode(65+index) + ") " + choice;
+    button.addEventListener("click",()=>chooseAnswer(index));
+    choices.appendChild(button);
+  });
+  const feedback = document.getElementById("feedback");
+  feedback.style.display = "none";
+  feedback.textContent = "";
+  document.getElementById("game-next").style.display = "none";
+}
+function chooseAnswer(index){
+  if(answered) return;
+  answered = true;
+  const item = scenarios[scenarioIndex];
+  const buttons = document.querySelectorAll("#choices .choice-btn");
+  buttons.forEach((button,i)=>{
+    button.disabled = true;
+    if(i===item.correct) button.classList.add("correct");
+    else if(i===index) button.classList.add("incorrect");
+  });
+  const isCorrect = index===item.correct;
+  if(isCorrect) correctAnswers++;
+  document.getElementById("game-score").textContent = "Správná rozhodnutí: " + correctAnswers;
+  const feedback = document.getElementById("feedback");
+  feedback.innerHTML = "<strong>" + (isCorrect ? "Správné rozhodnutí!" : "Tudy cesta nevede.") + "</strong>";
+  feedback.appendChild(document.createTextNode(item.explanation));
+  feedback.style.display = "block";
+  document.getElementById("game-next").textContent = scenarioIndex===scenarios.length-1 ? "Zobrazit výsledek" : "Další situace →";
+  document.getElementById("game-next").style.display = "inline-block";
+  document.getElementById("progress-fill").style.width = ((scenarioIndex+1)/scenarios.length*100) + "%";
+}
+document.getElementById("game-next").addEventListener("click",()=>{
+  if(scenarioIndex<scenarios.length-1){
+    scenarioIndex++;
+    renderScenario();
+  } else {
+    document.getElementById("game-play").style.display = "none";
+    document.getElementById("game-result").style.display = "block";
+    document.getElementById("result-score").textContent = "Správně jsi rozhodl/a v " + correctAnswers + " z " + scenarios.length + " situací.";
+    let message = correctAnswers===6 ? "Skvělá práce! Umíš přemýšlet kriticky a ověřovat informace." : correctAnswers>=4 ? "Dobrá práce! Základní pravidla znáš. Všímej si zdrojů, souvislostí a nenech se tlačit k rychlému sdílení." : "Nevadí, každá situace je příležitost se něco naučit. Projdi si vysvětlení a zkus hru znovu.";
+    document.getElementById("result-message").textContent = message;
+  }
+});
+document.getElementById("game-restart").addEventListener("click",()=>{
+  scenarioIndex = 0;
+  correctAnswers = 0;
+  document.getElementById("game-result").style.display = "none";
+  document.getElementById("game-play").style.display = "block";
+  renderScenario();
+});
+renderScenario();
 
 </script>
 
