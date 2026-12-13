@@ -33,7 +33,11 @@ body{margin:0;padding:20px;font-family:Arial,sans-serif;background:var(--bg);col
 .scenario-tag{display:inline-block;background:#e8f1fc;color:#315f91;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:bold;margin-bottom:10px}
 .scenario-card h3{margin:0 0 10px;font-size:23px;color:#243247}
 .scenario-text{line-height:1.6;margin:0 0 18px}
+.clue-instruction{margin:0 0 10px;color:#315f91;font-weight:bold}
 .choices{display:grid;gap:10px}
+.choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:800px){.choices{grid-template-columns:1fr}}
+
 .choice-btn{width:100%;text-align:left;background:#fff;border:1px solid #cbd8e6;border-radius:10px;padding:13px 15px;font:inherit;line-height:1.45;cursor:pointer;color:#263b52;transition:.15s}
 .choice-btn:hover:not(:disabled){background:#edf5ff;border-color:#4a90e2}
 .choice-btn:focus-visible,.game-next:focus-visible,.game-restart:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
@@ -135,6 +139,7 @@ body{margin:0;padding:20px;font-family:Arial,sans-serif;background:var(--bg);col
       <span class="scenario-tag" id="scenario-tag">Příspěvek na sociální síti</span>
       <h3 id="scenario-title"></h3>
       <p class="scenario-text" id="scenario-text"></p>
+      <p class="clue-instruction">Klepni na část příspěvku, která podle tebe nejvíc varuje.</p>
       <div class="choices" id="choices"></div>
       <div class="feedback" id="feedback" aria-live="polite"></div>
       <div class="game-actions"><button class="game-next" id="game-next" type="button">Další situace →</button></div>
@@ -202,75 +207,51 @@ function closeViewer(){
 const scenarios = [
   {
     tag:"Zavádějící titulek",
-    title:"Návrh, nebo hotová věc?",
+    title:"Najdi slova, která mění návrh v hotovou věc",
     text:"Titulek článku hlásá: „Vláda rozhodla: Od září se mění pravidla pro všechny školy!“ V samotném článku se ale píše jen o návrhu, o kterém se teprve bude jednat.",
-    choices:[
-      "Článek vydává dosud neschválený návrh za konečné rozhodnutí.",
-      "Článek používá skutečnou informaci, jen ji zkracuje.",
-      "Článek zatajuje, kdo pořídil doprovodnou fotografii."
-    ],
+    clues:["Vláda rozhodla","Od září","pro všechny školy"],
     correct:0,
-    explanation:"Titulek mění význam informace. Návrh nebo možnost vydává za schválenou skutečnost, a tím v čtenáři vyvolává dojem, že už je rozhodnuto."
+    explanation:"Slova „Vláda rozhodla“ vydávají pouhý návrh za schválenou skutečnost. Titulek tak vytváří dojem, že už je rozhodnuto."
   },
   {
     tag:"Vytržení z kontextu",
-    title:"Citát, který říká něco jiného",
+    title:"Najdi část citátu, která byla vynechána",
     text:"Příspěvek sdílí větu odbornice: „Tato metoda může být účinná.“ Vynechá ale pokračování jejího vyjádření: „…zatím však nemáme dostatek důkazů a nelze ji doporučit každému.“",
-    choices:[
-      "Příspěvek zaměňuje názor odbornice za statistický údaj.",
-      "Příspěvek vytrhává část výroku z kontextu a mění jeho vyznění.",
-      "Příspěvek upozorňuje na rozdílné názory odborníků."
-    ],
-    correct:1,
-    explanation:"Vytržením několika slov z celého výroku může autor změnit jeho smysl. Proto je důležité dohledat celý rozhovor nebo původní vyjádření."
+    clues:["Tato metoda může být účinná","zatím však nemáme dostatek důkazů","nelze ji doporučit každému"],
+    correct:0,
+    explanation:"Příspěvek ponechal jen příznivou část výroku. Když vynechá důležité pokračování, může změnit celkové vyznění sdělení."
   },
   {
     tag:"Manipulace čísly",
-    title:"Procenta bez vysvětlení",
+    title:"Odhal, co v grafu chybí",
     text:"Graf na sociální síti tvrdí: „Počet případů se zvýšil o 100 %!“ Už ale neuvádí, že jde o nárůst z jednoho případu na dva, ani za jaké období se čísla porovnávají.",
-    choices:[
-      "Jde o důkaz, že se situace výrazně zhoršila.",
-      "Autor používá příliš mnoho odborných výrazů.",
-      "Autor uvádí procenta bez důležitého kontextu a skutečných počtů."
-    ],
-    correct:2,
-    explanation:"Procentní nárůst může vypadat dramaticky, i když jde o malé počty. Bez výchozích hodnot, období a souvislostí nelze graf správně posoudit."
+    clues:["zvýšil o 100 %","z jednoho případu na dva","za jaké období"],
+    correct:0,
+    explanation:"Samotné „zvýšil o 100 %“ může znít dramaticky. Bez výchozí hodnoty a časového období ale nevíme, jak velká změna skutečně nastala."
   },
   {
     tag:"Fotografie v nesprávném kontextu",
-    title:"Starý snímek jako nová událost",
+    title:"Najdi tvrzení, které je potřeba ověřit",
     text:"Příspěvek tvrdí, že fotografie zachycuje dnešní demonstraci v Praze. Dohledáš ale, že stejný snímek zveřejnil zpravodajský web už před několika lety u události v jiné zemi.",
-    choices:[
-      "Fotografie je použita v nesprávném čase a místě, aby podpořila nepravdivé tvrzení.",
-      "Fotografie je automaticky falešná, protože je stará.",
-      "Jde pouze o běžnou chybu v popisku, která nemění význam příspěvku."
-    ],
+    clues:["dnešní demonstraci v Praze","zpravodajský web","před několika lety"],
     correct:0,
-    explanation:"I skutečná fotografie může klamat, když je vydávána za záběr z jiné události. Rozhodující je její původ, datum a původní kontext."
+    explanation:"Tvrzení, že jde o dnešní demonstraci v Praze, neodpovídá původu fotografie. I skutečný snímek může klamat, pokud je použit v jiném čase nebo místě."
   },
   {
     tag:"Falešná autorita",
-    title:"Odborník, kterého nelze dohledat",
+    title:"Najdi, čím se autor snaží dodat tvrzení váhu",
     text:"Anonymní účet sdílí závažné zdravotní tvrzení a podepisuje ho jako „přední světový odborník“. Neuvádí jméno, pracoviště, výzkum ani žádný ověřitelný zdroj.",
-    choices:[
-      "Tvrzení je důvěryhodné, protože autor používá odborný titul.",
-      "Autor se snaží dodat tvrzení důvěryhodnost odkazem na neověřitelnou autoritu.",
-      "Jde o běžný odborný spor, ve kterém mají všechny názory stejnou váhu."
-    ],
+    clues:["závažné zdravotní tvrzení","přední světový odborník","žádný ověřitelný zdroj"],
     correct:1,
-    explanation:"Samotné označení „odborník“ nic nedokazuje. Důležité je, zda lze člověka, jeho odbornost a uvedené důkazy skutečně ověřit."
+    explanation:"Označení „přední světový odborník“ má vzbudit důvěru, ale bez jména a ověřitelných údajů nelze zjistit, kdo za tvrzením skutečně stojí."
   },
   {
     tag:"Vyvolávání strachu",
-    title:"Tajná pravda, kterou prý všichni skrývají",
+    title:"Najdi větu, která tě má přimět jednat bez přemýšlení",
     text:"Příspěvek tvrdí: „Všichni vám lžou! Brzy se ukáže, co před vámi tají. Sdílejte, než příspěvek smažou!“ Nepřináší žádné konkrétní důkazy ani zdroje.",
-    choices:[
-      "Autor předkládá ověřitelné důkazy, jen je zatím nechce zveřejnit.",
-      "Autor používá naléhavý tón a vyvolává strach, aby lidé sdíleli tvrzení bez ověření.",
-      "Autor uvádí více nezávislých pohledů na jednu událost."
-    ],
-    correct:1,
-    explanation:"Strach, pocit ohrožení a tvrzení o tajném spiknutí mohou odvádět pozornost od chybějících důkazů. Silná emoce není důkaz pravdivosti."
+    clues:["Všichni vám lžou!","Brzy se ukáže, co před vámi tají.","Sdílejte, než příspěvek smažou!"],
+    correct:2,
+    explanation:"Výzva „Sdílejte, než příspěvek smažou!“ vytváří tlak na rychlé sdílení. Právě naléhavost a strach mohou odvést pozornost od chybějících důkazů."
   }
 ];
 let scenarioIndex = 0;
@@ -288,11 +269,11 @@ function renderScenario(){
   document.getElementById("scenario-text").textContent = item.text;
   const choices = document.getElementById("choices");
   choices.innerHTML = "";
-  item.choices.forEach((choice,index)=>{
+  item.clues.forEach((choice,index)=>{
     const button = document.createElement("button");
     button.type = "button";
     button.className = "choice-btn";
-    button.textContent = String.fromCharCode(65+index) + ") " + choice;
+    button.textContent = "„" + choice + "“";
     button.addEventListener("click",()=>chooseAnswer(index));
     choices.appendChild(button);
   });
