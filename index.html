@@ -209,16 +209,16 @@ const scenarios = [
     tag:"Zavádějící titulek",
     title:"Najdi slova, která mění návrh v hotovou věc",
     text:"Titulek článku hlásá: „Vláda rozhodla: Od září se mění pravidla pro všechny školy!“ V samotném článku se ale píše jen o návrhu, o kterém se teprve bude jednat.",
-    clues:["Vláda rozhodla","Od září","pro všechny školy"],
-    correct:0,
+    clues:["Od září","Vláda rozhodla","pro všechny školy"],
+    correct:1,
     explanation:"Slova „Vláda rozhodla“ vydávají pouhý návrh za schválenou skutečnost. Titulek tak vytváří dojem, že už je rozhodnuto."
   },
   {
     tag:"Vytržení z kontextu",
     title:"Najdi část citátu, která byla vynechána",
     text:"Příspěvek sdílí větu odbornice: „Tato metoda může být účinná.“ Vynechá ale pokračování jejího vyjádření: „…zatím však nemáme dostatek důkazů a nelze ji doporučit každému.“",
-    clues:["Tato metoda může být účinná","zatím však nemáme dostatek důkazů","nelze ji doporučit každému"],
-    correct:0,
+    clues:["Tato metoda může být účinná","nelze ji doporučit každému","zatím však nemáme dostatek důkazů"],
+    correct:2,
     explanation:"Příspěvek ponechal jen příznivou část výroku. Když vynechá důležité pokračování, může změnit celkové vyznění sdělení."
   },
   {
@@ -233,15 +233,15 @@ const scenarios = [
     tag:"Fotografie v nesprávném kontextu",
     title:"Najdi tvrzení, které je potřeba ověřit",
     text:"Příspěvek tvrdí, že fotografie zachycuje dnešní demonstraci v Praze. Dohledáš ale, že stejný snímek zveřejnil zpravodajský web už před několika lety u události v jiné zemi.",
-    clues:["dnešní demonstraci v Praze","zpravodajský web","před několika lety"],
-    correct:0,
+    clues:["zpravodajský web","před několika lety","dnešní demonstraci v Praze"],
+    correct:2,
     explanation:"Tvrzení, že jde o dnešní demonstraci v Praze, neodpovídá původu fotografie. I skutečný snímek může klamat, pokud je použit v jiném čase nebo místě."
   },
   {
     tag:"Falešná autorita",
     title:"Najdi, čím se autor snaží dodat tvrzení váhu",
     text:"Anonymní účet sdílí závažné zdravotní tvrzení a podepisuje ho jako „přední světový odborník“. Neuvádí jméno, pracoviště, výzkum ani žádný ověřitelný zdroj.",
-    clues:["závažné zdravotní tvrzení","přední světový odborník","žádný ověřitelný zdroj"],
+    clues:["žádný ověřitelný zdroj","přední světový odborník","závažné zdravotní tvrzení"],
     correct:1,
     explanation:"Označení „přední světový odborník“ má vzbudit důvěru, ale bez jména a ověřitelných údajů nelze zjistit, kdo za tvrzením skutečně stojí."
   },
@@ -249,8 +249,8 @@ const scenarios = [
     tag:"Vyvolávání strachu",
     title:"Najdi větu, která tě má přimět jednat bez přemýšlení",
     text:"Příspěvek tvrdí: „Všichni vám lžou! Brzy se ukáže, co před vámi tají. Sdílejte, než příspěvek smažou!“ Nepřináší žádné konkrétní důkazy ani zdroje.",
-    clues:["Všichni vám lžou!","Brzy se ukáže, co před vámi tají.","Sdílejte, než příspěvek smažou!"],
-    correct:2,
+    clues:["Brzy se ukáže, co před vámi tají.","Sdílejte, než příspěvek smažou!","Všichni vám lžou!"],
+    correct:1,
     explanation:"Výzva „Sdílejte, než příspěvek smažou!“ vytváří tlak na rychlé sdílení. Právě naléhavost a strach mohou odvést pozornost od chybějících důkazů."
   }
 ];
