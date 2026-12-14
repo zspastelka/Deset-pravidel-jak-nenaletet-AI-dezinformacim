@@ -190,7 +190,6 @@ footer,.footer{color:var(--muted,#64748b)}
     <div class="game-topline"><span id="game-progress">Situace 1 ze 6</span><span id="game-score">Zatím správně: 0</span></div>
     <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
     <div class="scenario-card">
-      <span class="scenario-tag" id="scenario-tag">Příspěvek na sociální síti</span>
       <h3 id="scenario-title"></h3>
       <p class="scenario-text" id="scenario-text"></p>
       <p class="clue-instruction">Klepni na část příspěvku, která podle tebe nejvíc varuje.</p>
@@ -311,7 +310,6 @@ function renderScenario(){
   document.getElementById("game-progress").textContent = "Situace " + (scenarioIndex+1) + " ze " + scenarios.length;
   document.getElementById("game-score").textContent = "Zatím správně: " + correctAnswers;
   document.getElementById("progress-fill").style.width = (scenarioIndex/scenarios.length*100) + "%";
-  document.getElementById("scenario-tag").textContent = item.tag;
   document.getElementById("scenario-title").textContent = item.title;
   document.getElementById("scenario-text").textContent = item.text;
   const choices = document.getElementById("choices");
