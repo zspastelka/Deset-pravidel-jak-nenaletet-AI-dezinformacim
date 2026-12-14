@@ -201,7 +201,7 @@ footer,.footer{color:var(--muted,#64748b)}
     </div>
   </div>
   <div class="game-result" id="game-result" aria-live="polite">
-    <h3>Výzva dokončena!</h3>
+    <h3>Máš hotovo!</h3>
     <p id="result-score"></p>
     <p id="result-message"></p>
     <button class="game-restart" id="game-restart" type="button">Zkusit znovu</button>
@@ -357,7 +357,7 @@ document.getElementById("game-next").addEventListener("click",()=>{
   } else {
     document.getElementById("game-play").style.display = "none";
     document.getElementById("game-result").style.display = "block";
-    document.getElementById("result-score").textContent = "Správně jsi rozhodl/a v " + correctAnswers + " z " + scenarios.length + " situací.";
+    document.getElementById("result-score").textContent = "Správně jsi označil/a " + correctAnswers + " z " + scenarios.length + " situací."
     let message = correctAnswers===6 ? "Skvělá práce! Umíš přemýšlet kriticky a ověřovat informace." : correctAnswers>=4 ? "Dobrá práce! Základní pravidla znáš. Všímej si zdrojů, souvislostí a nenech se tlačit k rychlému sdílení." : "Nevadí, každá situace je příležitost se něco naučit. Projdi si vysvětlení a zkus hru znovu.";
     document.getElementById("result-message").textContent = message;
   }
