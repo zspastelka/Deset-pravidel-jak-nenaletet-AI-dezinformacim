@@ -259,7 +259,7 @@ const scenarios = [
     text:"Titulek článku hlásá: „Vláda rozhodla: Od září se mění pravidla pro všechny školy!“ V samotném článku se ale píše jen o návrhu, o kterém se teprve bude jednat.",
     clues:["Od září","Vláda rozhodla","pro všechny školy"],
     correct:1,
-    explanation:"Slova „Vláda rozhodla“ vydávají pouhý návrh za schválenou skutečnost. Titulek tak vytváří dojem, že už je rozhodnuto."
+    explanation:"Pozor na slova „Vláda rozhodla“. Článek přitom mluví jen o návrhu, o kterém se teprve bude jednat. Titulek tedy tvrdí něco, co zatím není pravda."
   },
   {
     tag:"Vytržení z kontextu",
@@ -267,7 +267,7 @@ const scenarios = [
     text:"Příspěvek sdílí větu odbornice: „Tato metoda může být účinná.“ Vynechá ale pokračování jejího vyjádření: „…zatím však nemáme dostatek důkazů a nelze ji doporučit každému.“",
     clues:["Tato metoda může být účinná","nelze ji doporučit každému","zatím však nemáme dostatek důkazů"],
     correct:2,
-    explanation:"Příspěvek ponechal jen příznivou část výroku. Když vynechá důležité pokračování, může změnit celkové vyznění sdělení."
+    explanation:"V příspěvku zůstala jen část citátu, která zní příznivě. Důležité pokračování ale říká, že pro účinnost metody zatím nemáme dost důkazů. Vynecháním této informace se význam výroku změnil."
   },
   {
     tag:"Manipulace čísly",
@@ -275,7 +275,7 @@ const scenarios = [
     text:"Graf na sociální síti tvrdí: „Počet případů se zvýšil o 100 %!“ Už ale neuvádí, že jde o nárůst z jednoho případu na dva, ani za jaké období se čísla porovnávají.",
     clues:["zvýšil o 100 %","z jednoho případu na dva","za jaké období"],
     correct:0,
-    explanation:"Samotné „zvýšil o 100 %“ může znít dramaticky. Bez výchozí hodnoty a časového období ale nevíme, jak velká změna skutečně nastala."
+    explanation:"Nárůst o 100 % zní opravdu velký. Ve skutečnosti jde ale jen o jeden případ navíc – z jednoho na dva. Bez těchto údajů může číslo působit mnohem dramatičtěji, než odpovídá skutečnosti."
   },
   {
     tag:"Fotografie v nesprávném kontextu",
@@ -283,7 +283,7 @@ const scenarios = [
     text:"Příspěvek tvrdí, že fotografie zachycuje dnešní demonstraci v Praze. Dohledáš ale, že stejný snímek zveřejnil zpravodajský web už před několika lety u události v jiné zemi.",
     clues:["zpravodajský web","před několika lety","dnešní demonstraci v Praze"],
     correct:2,
-    explanation:"Tvrzení, že jde o dnešní demonstraci v Praze, neodpovídá původu fotografie. I skutečný snímek může klamat, pokud je použit v jiném čase nebo místě."
+    explanation:"Fotografie je skutečná, ale nepochází z dnešní demonstrace v Praze. Starší snímek z jiné země někdo použil tak, aby vypadal jako aktuální. Proto je důležité ověřit, kdy a kde fotografie vznikla."
   },
   {
     tag:"Falešná autorita",
@@ -291,7 +291,7 @@ const scenarios = [
     text:"Anonymní účet sdílí závažné zdravotní tvrzení a podepisuje ho jako „přední světový odborník“. Neuvádí jméno, pracoviště, výzkum ani žádný ověřitelný zdroj.",
     clues:["žádný ověřitelný zdroj","přední světový odborník","závažné zdravotní tvrzení"],
     correct:1,
-    explanation:"Označení „přední světový odborník“ má vzbudit důvěru, ale bez jména a ověřitelných údajů nelze zjistit, kdo za tvrzením skutečně stojí."
+    explanation:"Nápis „přední světový odborník“ sám o sobě nic nedokazuje. Když autor neuvede jméno ani zdroj, nemůžeme si ověřit, kdo tvrzení říká a jestli mu můžeme důvěřovat."
   },
   {
     tag:"Vyvolávání strachu",
@@ -299,7 +299,7 @@ const scenarios = [
     text:"Příspěvek tvrdí: „Všichni vám lžou! Brzy se ukáže, co před vámi tají. Sdílejte, než příspěvek smažou!“ Nepřináší žádné konkrétní důkazy ani zdroje.",
     clues:["Brzy se ukáže, co před vámi tají.","Sdílejte, než příspěvek smažou!","Všichni vám lžou!"],
     correct:1,
-    explanation:"Výzva „Sdílejte, než příspěvek smažou!“ vytváří tlak na rychlé sdílení. Právě naléhavost a strach mohou odvést pozornost od chybějících důkazů."
+    explanation:"Věta „Sdílejte, než příspěvek smažou!“ tě má přimět jednat hned a bez přemýšlení. Příspěvek ale nepřináší žádné důkazy. Když nás někdo tlačí k rychlému sdílení, je lepší se zastavit a informace nejdřív ověřit."
   }
 ];
 let scenarioIndex = 0;
@@ -343,8 +343,11 @@ function chooseAnswer(index){
   if(isCorrect) correctAnswers++;
   document.getElementById("game-score").textContent = "Zatím správně: " + correctAnswers;
   const feedback = document.getElementById("feedback");
-  feedback.innerHTML = "<strong>" + (isCorrect ? "Správné rozhodnutí!" : "Tudy cesta nevede.") + "</strong>";
-  feedback.appendChild(document.createTextNode(item.explanation));
+  feedback.innerHTML = "<strong>" + (isCorrect ? "Ano, přesně!" : "Tohle není ono.") + "</strong>";
+  const feedbackText = isCorrect
+    ? item.explanation
+    : "Správná odpověď je: „" + item.clues[item.correct] + "“. " + item.explanation;
+  feedback.appendChild(document.createTextNode(feedbackText));
   feedback.style.display = "block";
   document.getElementById("game-next").textContent = scenarioIndex===scenarios.length-1 ? "Zobrazit výsledek" : "Další situace →";
   document.getElementById("game-next").style.display = "inline-block";
