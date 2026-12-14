@@ -187,7 +187,7 @@ footer,.footer{color:var(--muted,#64748b)}
 
   
   <div id="game-play">
-    <div class="game-topline"><span id="game-progress">Situace 1 ze 6</span><span id="game-score">Správná rozhodnutí: 0</span></div>
+    <div class="game-topline"><span id="game-progress">Situace 1 ze 6</span><span id="game-score">Zatím správně: 0</span></div>
     <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
     <div class="scenario-card">
       <span class="scenario-tag" id="scenario-tag">Příspěvek na sociální síti</span>
@@ -309,7 +309,7 @@ function renderScenario(){
   const item = scenarios[scenarioIndex];
   answered = false;
   document.getElementById("game-progress").textContent = "Situace " + (scenarioIndex+1) + " ze " + scenarios.length;
-  document.getElementById("game-score").textContent = "Správná rozhodnutí: " + correctAnswers;
+  document.getElementById("game-score").textContent = "Zatím správně: " + correctAnswers;
   document.getElementById("progress-fill").style.width = (scenarioIndex/scenarios.length*100) + "%";
   document.getElementById("scenario-tag").textContent = item.tag;
   document.getElementById("scenario-title").textContent = item.title;
@@ -341,7 +341,7 @@ function chooseAnswer(index){
   });
   const isCorrect = index===item.correct;
   if(isCorrect) correctAnswers++;
-  document.getElementById("game-score").textContent = "Správná rozhodnutí: " + correctAnswers;
+  document.getElementById("game-score").textContent = "Zatím správně: " + correctAnswers;
   const feedback = document.getElementById("feedback");
   feedback.innerHTML = "<strong>" + (isCorrect ? "Správné rozhodnutí!" : "Tudy cesta nevede.") + "</strong>";
   feedback.appendChild(document.createTextNode(item.explanation));
