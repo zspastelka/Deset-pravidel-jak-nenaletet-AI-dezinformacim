@@ -46,8 +46,11 @@ body{margin:0;padding:20px;font-family:Arial,sans-serif;background:var(--bg);col
 .choice-btn:disabled{cursor:default;opacity:1}
 .choice-btn.correct{background:#e8f6ed;border-color:#32965b}
 .choice-btn.incorrect{background:#fff0ed;border-color:#d66b58}
-.feedback{display:none;margin-top:16px;padding:14px 16px;border-radius:10px;line-height:1.55;background:#f1faf4;border:1px solid #b9ddc7;border-left:4px solid #32965b}
-.feedback strong{display:block;margin-bottom:4px;color:#216342}
+.feedback{display:none;margin-top:16px;padding:14px 16px;border-radius:10px;line-height:1.55}
+.feedback.correct-feedback{background:#f1faf4;border:1px solid #b9ddc7;border-left:4px solid #32965b;color:#245b3d}
+.feedback.correct-feedback strong{display:block;margin-bottom:4px;color:#216342}
+.feedback.incorrect-feedback{background:#fff3f1;border:1px solid #efc3bc;border-left:4px solid #d65b4a;color:#8b3028}
+.feedback.incorrect-feedback strong{display:block;margin-bottom:4px;color:#a6382e}
 .game-actions{display:flex;justify-content:flex-end;margin-top:16px}
 .game-next,.game-restart{display:none;border:0;border-radius:9px;background:var(--blue);color:white;font:inherit;font-weight:bold;padding:11px 20px;cursor:pointer}
 .game-next:hover,.game-restart:hover{filter:brightness(.94)}
@@ -342,6 +345,8 @@ function chooseAnswer(index){
   if(isCorrect) correctAnswers++;
   document.getElementById("game-score").textContent = "Zatím správně: " + correctAnswers;
   const feedback = document.getElementById("feedback");
+  feedback.classList.toggle("correct-feedback", isCorrect);
+  feedback.classList.toggle("incorrect-feedback", !isCorrect);
   feedback.innerHTML = "<strong>" + (isCorrect ? "Přesně tak." : "Ne tak docela.") + "</strong>";
   const feedbackText = isCorrect
     ? item.explanation
