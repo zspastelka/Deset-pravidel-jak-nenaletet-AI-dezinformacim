@@ -358,7 +358,7 @@ document.getElementById("game-next").addEventListener("click",()=>{
     document.getElementById("game-play").style.display = "none";
     document.getElementById("game-result").style.display = "block";
     document.getElementById("result-score").textContent = "Správně jsi označil/a " + correctAnswers + " z " + scenarios.length + " situací."
-    let message = correctAnswers===6 ? "Skvělá práce! Umíš přemýšlet kriticky a ověřovat informace." : correctAnswers>=4 ? "Dobrá práce! Základní pravidla znáš. Všímej si zdrojů, souvislostí a nenech se tlačit k rychlému sdílení." : "Nevadí, každá situace je příležitost se něco naučit. Projdi si vysvětlení a zkus hru znovu.";
+    let message = correctAnswers===6 ? "Paráda! Všech šest situací jsi vyhodnotil/a správně. Jen tak dál – vždycky si raději ověř, odkud informace pochází." : correctAnswers>=4 ? "To se povedlo! Většinu varovných signálů jsi poznal/a. U dalších příspěvků si dej pozor hlavně na zdroje a na to, jestli tě někdo nenutí rychle reagovat." : "Nevadí, ne vždycky je snadné poznat, když se nás někdo snaží ovlivnit. Projdi si ještě jednou vysvětlení a klidně si hru zopakuj.";
     document.getElementById("result-message").textContent = message;
   }
 });
